@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: PMPL-1.0-or-later
+# Weekly OpenSSF Scorecard run. Calls the same shared workflow, at the same
+# pinned commit, as scorecard.yml; only the schedule differs (scorecard.yml
+# runs daily, this one on Mondays and on every push to the main branch).
+name: OpenSSF Scorecard Enforcer
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    uses: hyperpolymath/standards/.github/workflows/scorecard-reusable.yml@d7c22711e830e1f383846472f6e9b99debdb201e
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write
