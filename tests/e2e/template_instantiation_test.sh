@@ -25,6 +25,9 @@ TEST_AUTHOR_EMAIL="test@example.com"
 TEST_PROJECT_NAME="Test Project"
 TEST_DESCRIPTION="A test project instantiated from the RSR template"
 TEST_PRIMARY_LANGUAGE="Rust"
+# The placeholder replacement below runs in a child `bash -c`, which only sees exported variables.
+export TEST_REPO_NAME TEST_OWNER TEST_FORGE TEST_AUTHOR TEST_AUTHOR_EMAIL \
+    TEST_PROJECT_NAME TEST_DESCRIPTION TEST_PRIMARY_LANGUAGE
 
 # ANSI colors
 RED='\033[0;31m'
@@ -137,7 +140,7 @@ find "$TEST_REPO_PATH" -type f \
                 sed -i "s|$placeholder|$value|g" "$file"
             fi
         done
-    ' _ "$file"
+    ' _ {} \;
 
 log_pass "All placeholder tokens replaced"
 
